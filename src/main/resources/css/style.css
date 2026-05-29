@@ -1,0 +1,44 @@
+.label {
+    -fx-font-size: 18px;
+}
+
+.button {
+    -fx-font-size: 18px;
+}
+
+.root {
+    -fx-background-image: url("../images/bg.jpg");
+    -fx-background-position: center center;
+    -fx-background-repeat: no-repeat;
+
+}
+
+
+#conteneurPrincipal {
+    -fx-alignment: center;
+}
+
+#vboxDroite {
+    -fx-background-size: cover;
+    -fx-alignment: top-right;
+    -fx-padding: 50px 30px 0 0;
+}
+
+#vboxGauche{
+    -fx-background-size: cover;
+    -fx-background-image: url("../images/parchment.jpg");
+    -fx-opacity: 0.8;
+}
+
+#supplyPile {
+    -fx-padding: 10x;
+    -fx-alignment: center-right;
+    -fx-pref-width: 700px;
+}
+
+#handPane{
+    -fx-alignment: center;
+}
+#inPlayPane{
+    -fx-padding: 400px 0 0 0;
+}

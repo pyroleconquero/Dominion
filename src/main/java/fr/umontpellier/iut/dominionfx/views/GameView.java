@@ -1,12 +1,34 @@
 package fr.umontpellier.iut.dominionfx.views;
 
+import fr.umontpellier.iut.dominionfx.ICard;
 import fr.umontpellier.iut.dominionfx.IGame;
+import fr.umontpellier.iut.dominionfx.IPlayer;
+import fr.umontpellier.iut.dominionfx.mechanics.Player;
+import fr.umontpellier.iut.dominionfx.mechanics.SupplyPile;
+import fr.umontpellier.iut.dominionfx.mechanics.cards.Card;
+import javafx.beans.property.ObjectProperty;
+import javafx.beans.property.SimpleObjectProperty;
+import javafx.beans.value.ChangeListener;
+import javafx.collections.ListChangeListener;
 import javafx.event.EventHandler;
+import javafx.fxml.FXML;
 import javafx.fxml.FXMLLoader;
+import javafx.scene.Node;
+import javafx.scene.Scene;
+import javafx.scene.control.Button;
+import javafx.scene.control.Label;
+import javafx.scene.image.Image;
+import javafx.scene.image.ImageView;
 import javafx.scene.input.MouseEvent;
+import javafx.scene.layout.FlowPane;
+import javafx.scene.layout.HBox;
 import javafx.scene.layout.Pane;
+import javafx.scene.layout.VBox;
+import javafx.stage.Stage;
 
 import java.io.IOException;
+import java.util.ArrayList;
+import java.util.List;
 
 /**
  * Cette classe correspond à la fenêtre principale de l'application.
@@ -14,12 +36,27 @@ import java.io.IOException;
  * On y définit les bindings sur les éléments internes qui peuvent changer
  * ainsi que les listeners à exécuter lorsque ces éléments changent.
  */
-public class GameView extends Pane {
+
+
+public class GameView extends VBox {
 
     private IGame game;
+    ObjectProperty<? extends IPlayer> currentPlayer;
+    @FXML
+    private Label instructions;
+    @FXML
+    private Button skip;
+    @FXML
+    private CurrentPlayerView currentPlayerPane;
+    @FXML
+    private FlowPane supplyPile;
+
+
+
 
     public GameView(IGame game) {
         this.game = game;
+
         try {
             FXMLLoader loader = new FXMLLoader(getClass().getClassLoader().getResource("fxml/main.fxml"));
             loader.setRoot(this);
@@ -31,7 +68,48 @@ public class GameView extends Pane {
     }
 
     public void createBindings() {
+        instructions.textProperty().bind(game.instructionProperty());
+        currentPlayerPane.bindCurrentPlayer();
+        skip.setOnMouseClicked(defaultSkipHandler);
+        CreateSupplyPile();
     }
 
-    private EventHandler<? super MouseEvent> defaultSkipHandler = (mouseEvent -> System.out.println("You chose to skip"));
+
+    private EventHandler<? super MouseEvent> defaultSkipHandler =
+            (mouseEvent -> game.skipWasChosen());
+
+    public void CreateSupplyPile(){
+        for (SupplyPile pile : game.getSupplyPiles()) {
+            if (!pile.isEmpty()) {
+                Card cardOnTop = pile.getLast();
+                supplyPile.getChildren().add(createNodeInSupplyPile(cardOnTop));
+            }
+            else return;
+        }
+    }
+
+    public Node createNodeInSupplyPile(ICard card) {
+        String Image = card.getName().replace(" ", "") + ".jpg";
+        String imagePath = "/images/cards/" + Image;
+
+        ImageView cardImage = new ImageView(imagePath);
+
+
+        cardImage.setFitWidth(130);
+        cardImage.setPreserveRatio(true);
+
+        cardImage.setUserData(card);
+
+        return cardImage;
+    }
+
+    @FXML
+    private void initialize() {
+        createBindings();
+    }
+
+
+
+
+
 }
