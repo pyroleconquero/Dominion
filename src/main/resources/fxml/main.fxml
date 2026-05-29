@@ -13,11 +13,14 @@
 
     <HBox fx:id="conteneurPrincipal" spacing="20" VBox.vgrow="ALWAYS">
 
-        <VBox fx:id="vboxGauche" HBox.hgrow="ALWAYS">
+
+        <VBox fx:id="vboxGauche" HBox.hgrow="ALWAYS" maxWidth="900" alignment="CENTER">
             <Label fx:id="instructions"/>
             <CurrentPlayerView fx:id="currentPlayerPane"/>
-            <Button fx:id="skip" text="skip"/>
+            <Button fx:id="skip" text="skip" />
         </VBox>
+
+
 
         <VBox fx:id="vboxDroite" alignment="TOP_RIGHT" >
             <FlowPane fx:id="supplyPile" hgap="10" vgap="10" />

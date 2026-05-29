@@ -115,6 +115,13 @@ public class CurrentPlayerView extends VBox {
         cardImage.setPreserveRatio(true);
 
 
+        cardImage.setOnMouseEntered(event -> {
+            cardImage.setFitWidth(150);
+        });
+
+        cardImage.setOnMouseExited(event -> {
+            cardImage.setFitWidth(130);
+        });
 
         cardImage.setOnMouseClicked((event) -> {
             if(currentPlayer != null){
@@ -124,6 +131,9 @@ public class CurrentPlayerView extends VBox {
         cardImage.setUserData(card);
         return cardImage;
     };
+
+
+
 
     public Node createNodeInPlay(ICard card){
         String Image = card.getName().replace(" ", "") + ".jpg";

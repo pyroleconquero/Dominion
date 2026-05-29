@@ -38,7 +38,13 @@
 
 #handPane{
     -fx-alignment: center;
+    -fx-padding: 30px 0 0 0;
 }
 #inPlayPane{
+    -fx-alignment: center;
     -fx-padding: 400px 0 0 0;
+}
+
+#skip{
+    -fx-padding:30px 0 0 0;
 }

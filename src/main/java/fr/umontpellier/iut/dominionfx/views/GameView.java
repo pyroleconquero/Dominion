@@ -1,5 +1,6 @@
 package fr.umontpellier.iut.dominionfx.views;
 
+import fr.umontpellier.iut.dominionfx.DominionIHM;
 import fr.umontpellier.iut.dominionfx.ICard;
 import fr.umontpellier.iut.dominionfx.IGame;
 import fr.umontpellier.iut.dominionfx.IPlayer;
@@ -67,6 +68,14 @@ public class GameView extends VBox {
         }
     }
 
+    public FlowPane getSupplyPile() {
+        return supplyPile;
+    }
+
+    public IGame getCurrentGame() {
+        return DominionIHM.getGame();
+    }
+
     public void createBindings() {
         instructions.textProperty().bind(game.instructionProperty());
         currentPlayerPane.bindCurrentPlayer();
@@ -97,8 +106,11 @@ public class GameView extends VBox {
 
         cardImage.setFitWidth(130);
         cardImage.setPreserveRatio(true);
-
         cardImage.setUserData(card);
+
+        cardImage.setOnMouseClicked(event -> {
+            this.getCurrentGame().supplyCardWasChosen(card.getName());
+        });
 
         return cardImage;
     }
