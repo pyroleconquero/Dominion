@@ -21,7 +21,7 @@ public class DominionIHM extends Application {
     private Stage primaryStage;
     private static Game game;
 
-    private final boolean withChoosePlayersView = false;
+    private final boolean withChoosePlayersView = true;
 
     @Override
     public void start(Stage primaryStage) {
