@@ -129,9 +129,31 @@ public class GameView extends VBox {
         cardImage.setPreserveRatio(true);
         cardImage.setUserData(card);
 
+        ScaleTransition zoomIn = new ScaleTransition(Duration.millis(150), cardImage);
+        zoomIn.setToX(1.5);
+        zoomIn.setToY(1.5);
+
+        ScaleTransition zoomOut = new ScaleTransition(Duration.millis(150), cardImage);
+        zoomOut.setToX(1.0);
+        zoomOut.setToY(1.0);
+
+        cardImage.setOnMouseEntered(event -> {
+            cardImage.setViewOrder(-1);
+            zoomOut.stop();
+            zoomIn.playFromStart();
+        });
+
+        cardImage.setOnMouseExited(event -> {
+            cardImage.setViewOrder(0);
+            zoomIn.stop();
+            zoomOut.playFromStart();
+        });
+
         cardImage.setOnMouseClicked(event -> {
             this.getCurrentGame().supplyCardWasChosen(card.getName());
         });
+
+        cardImage.setStyle("-fx-cursor: hand;");
 
         return cardImage;
     }
