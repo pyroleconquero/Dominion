@@ -53,6 +53,8 @@ public class GameView extends VBox {
     private CurrentPlayerView currentPlayerPane;
     @FXML
     private FlowPane supplyPile;
+    @FXML
+    private OtherPlayersView otherPlayersView;
 
 
 
@@ -81,6 +83,7 @@ public class GameView extends VBox {
     public void createBindings() {
         instructions.textProperty().bind(game.instructionProperty());
         currentPlayerPane.bindCurrentPlayer();
+        otherPlayersView.bindCurrentPlayer();
         skip.setOnMouseClicked(defaultSkipHandler);
         // animation bouton(copié collé de la page d'inscription)
         ScaleTransition zoomIn = new ScaleTransition(Duration.millis(150), skip);
