@@ -7,6 +7,7 @@ import fr.umontpellier.iut.dominionfx.IPlayer;
 import fr.umontpellier.iut.dominionfx.mechanics.Player;
 import fr.umontpellier.iut.dominionfx.mechanics.SupplyPile;
 import fr.umontpellier.iut.dominionfx.mechanics.cards.Card;
+import javafx.animation.ScaleTransition;
 import javafx.beans.property.ObjectProperty;
 import javafx.beans.property.SimpleObjectProperty;
 import javafx.beans.value.ChangeListener;
@@ -26,6 +27,7 @@ import javafx.scene.layout.HBox;
 import javafx.scene.layout.Pane;
 import javafx.scene.layout.VBox;
 import javafx.stage.Stage;
+import javafx.util.Duration;
 
 import java.io.IOException;
 import java.util.ArrayList;
@@ -80,6 +82,25 @@ public class GameView extends VBox {
         instructions.textProperty().bind(game.instructionProperty());
         currentPlayerPane.bindCurrentPlayer();
         skip.setOnMouseClicked(defaultSkipHandler);
+        // animation bouton(copié collé de la page d'inscription)
+        ScaleTransition zoomIn = new ScaleTransition(Duration.millis(150), skip);
+        zoomIn.setToX(1.1);
+        zoomIn.setToY(1.1);
+
+        ScaleTransition zoomOut = new ScaleTransition(Duration.millis(150), skip);
+        zoomOut.setToX(1.0);
+        zoomOut.setToY(1.0);
+
+        skip.setOnMouseEntered(event -> {
+            zoomOut.stop();
+            zoomIn.playFromStart();
+        });
+
+        skip.setOnMouseExited(event -> {
+            zoomIn.stop();
+            zoomOut.playFromStart();
+        });
+
         CreateSupplyPile();
     }
 
