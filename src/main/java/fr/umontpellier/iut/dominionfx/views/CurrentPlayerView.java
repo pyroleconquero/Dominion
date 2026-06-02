@@ -3,6 +3,7 @@ package fr.umontpellier.iut.dominionfx.views;
 import fr.umontpellier.iut.dominionfx.DominionIHM;
 import fr.umontpellier.iut.dominionfx.ICard;
 import fr.umontpellier.iut.dominionfx.IPlayer;
+import javafx.animation.ScaleTransition;
 import javafx.beans.binding.Bindings;
 import javafx.beans.property.ObjectProperty;
 import javafx.beans.value.ChangeListener;
@@ -17,6 +18,7 @@ import javafx.scene.layout.FlowPane;
 import javafx.scene.layout.HBox;
 import javafx.scene.layout.Pane;
 import javafx.scene.layout.VBox;
+import javafx.util.Duration;
 
 import javax.swing.tree.DefaultTreeModel;
 import java.io.IOException;
@@ -130,13 +132,23 @@ public class CurrentPlayerView extends VBox {
         cardImage.setFitWidth(130);
         cardImage.setPreserveRatio(true);
 
+        //correction avec la meme animation que la page d'inscription
+        ScaleTransition zoomIn = new ScaleTransition(Duration.millis(150), cardImage);
+        zoomIn.setToX(1.2);
+        zoomIn.setToY(1.2);
+
+        ScaleTransition zoomOut = new ScaleTransition(Duration.millis(150), cardImage);
+        zoomOut.setToX(1.0);
+        zoomOut.setToY(1.0);
 
         cardImage.setOnMouseEntered(event -> {
-            cardImage.setFitWidth(150);
+            zoomOut.stop();
+            zoomIn.playFromStart();
         });
 
         cardImage.setOnMouseExited(event -> {
-            cardImage.setFitWidth(130);
+            zoomIn.stop();
+            zoomOut.playFromStart();
         });
 
         cardImage.setOnMouseClicked((event) -> {
