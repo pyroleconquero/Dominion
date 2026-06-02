@@ -129,6 +129,8 @@ public class ChoosePlayersView extends Stage implements Initializable {
                     player1Field.setManaged(true);
                     player2Field.setVisible(true);
                     player2Field.setManaged(true);
+                    player3Field.setVisible(false);
+                    player4Field.setVisible(false);
                 }
                 if(newValue>=3){
                     player3Field.setVisible(true);

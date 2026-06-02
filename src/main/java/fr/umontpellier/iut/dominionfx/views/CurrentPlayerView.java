@@ -3,6 +3,7 @@ package fr.umontpellier.iut.dominionfx.views;
 import fr.umontpellier.iut.dominionfx.DominionIHM;
 import fr.umontpellier.iut.dominionfx.ICard;
 import fr.umontpellier.iut.dominionfx.IPlayer;
+import javafx.beans.binding.Bindings;
 import javafx.beans.property.ObjectProperty;
 import javafx.beans.value.ChangeListener;
 import javafx.collections.ListChangeListener;
@@ -34,6 +35,13 @@ public class CurrentPlayerView extends VBox {
     private FlowPane handPane;
     @FXML
     private HBox inPlayPane;
+
+    @FXML
+    private Label actionsLabel;
+    @FXML
+    private Label buysLabel;
+    @FXML
+    private Label moneyLabel;
 
     public Label getPlayerName() {
         return PlayerName;
@@ -92,10 +100,18 @@ public class CurrentPlayerView extends VBox {
         if (oldPlayer != null) {
             oldPlayer.getHand().removeListener(handListener);
             oldPlayer.getInPlay().removeListener(inPlayListener);
+            actionsLabel.textProperty().unbind();
+            buysLabel.textProperty().unbind();
+            moneyLabel.textProperty().unbind();
         }
 
         if (newPlayer != null) {
             PlayerName.setText(newPlayer.getName());
+
+            actionsLabel.textProperty().bind(newPlayer.numberOfActionsProperty().asString("Actions : %d"));
+            buysLabel.textProperty().bind(newPlayer.numberOfBuysProperty().asString("Achats : %d"));
+            moneyLabel.textProperty().bind(newPlayer.moneyProperty().asString("Argent : %d"));
+
             refreshHand();
             refreshPlay();
 
