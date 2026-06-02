@@ -124,13 +124,11 @@ public class ChoosePlayersView extends Stage implements Initializable {
         player4Field.setVisible(false);
         nbPlayersCombo.getItems().addAll(2,3,4);
         nbPlayersCombo.valueProperty().addListener(((observable, oldValue, newValue) ->{
-                if (newValue==2){
+                if (newValue>=2){
                     player1Field.setVisible(true);
                     player1Field.setManaged(true);
                     player2Field.setVisible(true);
                     player2Field.setManaged(true);
-                    player3Field.setVisible(false);
-                    player4Field.setVisible(false);
                 }
                 if(newValue>=3){
                     player3Field.setVisible(true);
