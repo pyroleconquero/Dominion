@@ -35,7 +35,7 @@ public class CurrentPlayerView extends VBox {
     @FXML
     private Label PlayerName;
     @FXML
-    private FlowPane handPane;
+    private HBox handPane;
     @FXML
     private HBox inPlayPane;
 
@@ -50,7 +50,7 @@ public class CurrentPlayerView extends VBox {
         return PlayerName;
     }
 
-    public FlowPane getHandPane() {
+    public HBox getHandPane() {
         return handPane;
     }
     private IPlayer currentPlayer() {

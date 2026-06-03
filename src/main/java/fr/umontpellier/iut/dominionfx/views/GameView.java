@@ -121,7 +121,6 @@ public class GameView extends VBox {
             p.answer("n");
         });
 
-        // afficher ou non :
         game.currentPlayerProperty().addListener((observable, oldPlayer, newPlayer) -> {
             if (oldPlayer != null) {
                 yesNoBox.visibleProperty().unbind();
@@ -149,14 +148,13 @@ public class GameView extends VBox {
                 if (change.wasAdded()) {
                     for (ICard card : change.getAddedSubList()) {
                         CardView cardView = new CardView(card);
-                        cardView.setCardWidth(110); // Un peu plus petit pour bien les différencier
-                        cardView.setUserData(card); // Pour la retrouver facilement plus tard
+                        cardView.setCardWidth(85);
+                        cardView.setUserData(card);
                         cardView.setStyle("-fx-cursor: hand;");
 
                         cardView.setOnMouseEntered(e -> { zoomOut.stop(); zoomIn.playFromStart(); });
                         cardView.setOnMouseExited(e -> { zoomIn.stop(); zoomOut.playFromStart(); });
 
-                        // L'action cruciale : envoyer le choix à la mécanique !
                         cardView.setOnMouseClicked(event -> {
                             game.temporaryCardWasChosen(card.getName());
                         });
@@ -164,7 +162,7 @@ public class GameView extends VBox {
                         temporaryCardsBox.getChildren().add(cardView);
                     }
                 }
-                // Si des cartes sont retirées (parce que tu as cliqué dessus)
+                // Si des cartes sont retirées  (cliqué dessus)
                 if (change.wasRemoved()) {
                     for (ICard card : change.getRemoved()) {
                         temporaryCardsBox.getChildren().removeIf(node -> node.getUserData() == card);
