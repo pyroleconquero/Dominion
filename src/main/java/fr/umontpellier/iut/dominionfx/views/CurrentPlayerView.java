@@ -3,6 +3,7 @@ package fr.umontpellier.iut.dominionfx.views;
 import fr.umontpellier.iut.dominionfx.DominionIHM;
 import fr.umontpellier.iut.dominionfx.ICard;
 import fr.umontpellier.iut.dominionfx.IPlayer;
+import fr.umontpellier.iut.dominionfx.mechanics.cards.Card;
 import javafx.animation.ScaleTransition;
 import javafx.beans.binding.Bindings;
 import javafx.beans.property.ObjectProperty;
@@ -123,14 +124,9 @@ public class CurrentPlayerView extends VBox {
     });
 
     public Node createCardNodeInHand(ICard card) {
-        String Image = card.getName().replace(" ", "") + ".jpg";
-        String imagePath = "/images/cards/" + Image;
 
-        ImageView cardImage = new ImageView(imagePath);
-
-
-        cardImage.setFitWidth(130);
-        cardImage.setPreserveRatio(true);
+        CardView cardImage = new CardView(card);
+        cardImage.setCardWidth(130);
 
         //correction avec la meme animation que la page d'inscription
         ScaleTransition zoomIn = new ScaleTransition(Duration.millis(150), cardImage);
@@ -164,19 +160,9 @@ public class CurrentPlayerView extends VBox {
 
 
     public Node createNodeInPlay(ICard card){
-        String Image = card.getName().replace(" ", "") + ".jpg";
-        String imagePath = "/images/cards/" + Image;
-
-        ImageView cardImage = new ImageView(imagePath);
-
-
-        cardImage.setFitWidth(90);
-        cardImage.setPreserveRatio(true);
-
-
-
-        cardImage.setUserData(card);
-        return cardImage;
+        CardView cardView = new CardView(card);
+        cardView.setCardWidth(90);
+        return cardView;
     }
 
     public void bindCurrentPlayer() {

@@ -67,13 +67,9 @@ public class OtherPlayersView extends VBox {
     }
 
     public Node createCardNodeInOtherHand(ICard card) {
-        String imagePath = "/images/cards/" + card.getName().replace(" ", "") + ".jpg";
-        ImageView cardImage = new ImageView(imagePath);
-
-        cardImage.setFitWidth(55);
-        cardImage.setPreserveRatio(true);
-        cardImage.setUserData(card);
-        return cardImage;
+        CardView cardView = new CardView(card);
+        cardView.setCardWidth(55);
+        return cardView;
     }
 
 

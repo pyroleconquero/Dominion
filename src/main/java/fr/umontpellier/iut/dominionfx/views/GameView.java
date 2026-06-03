@@ -122,15 +122,9 @@ public class GameView extends VBox {
     }
 
     public Node createNodeInSupplyPile(ICard card) {
-        String Image = card.getName().replace(" ", "") + ".jpg";
-        String imagePath = "/images/cards/" + Image;
 
-        ImageView cardImage = new ImageView(imagePath);
-
-
-        cardImage.setFitWidth(130);
-        cardImage.setPreserveRatio(true);
-        cardImage.setUserData(card);
+        CardView cardImage = new CardView(card);
+        cardImage.setCardWidth(130);
 
         ScaleTransition zoomIn = new ScaleTransition(Duration.millis(150), cardImage);
         zoomIn.setToX(1.5);
