@@ -126,6 +126,25 @@ public class GameView extends VBox {
         CardView cardImage = new CardView(card);
         cardImage.setCardWidth(130);
 
+        SupplyPile pile = game.getSupplyPiles().stream()
+                .filter(p -> p.getName().equals(card.getName()))
+                .findFirst()
+                .orElse(null);
+
+        if (pile != null) {
+            Label embargoToken = new Label();
+            embargoToken.setStyle("-fx-background-color: #8b0000; -fx-text-fill: white; -fx-font-weight: bold; -fx-background-radius: 15; -fx-padding: 5 10; -fx-border-color: gold; -fx-border-radius: 15; -fx-border-width: 2;");
+
+            embargoToken.textProperty().bind(pile.nbEmbargoTokensProperty().asString());
+
+            // On cache le jeton s'il y en a 0
+            embargoToken.visibleProperty().bind(pile.nbEmbargoTokensProperty().greaterThan(0));
+
+            embargoToken.setTranslateX(-40);
+            embargoToken.setTranslateY(-70);
+            cardImage.getChildren().add(embargoToken);
+        }
+
         ScaleTransition zoomIn = new ScaleTransition(Duration.millis(150), cardImage);
         zoomIn.setToX(1.5);
         zoomIn.setToY(1.5);
