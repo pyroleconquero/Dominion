@@ -57,10 +57,22 @@ public class OtherPlayersView extends HBox {
                     handCardsContainer.getChildren().add(cardNode);
                 }
 
+                HBox inPlayContainer = new HBox(-10);
+                inPlayContainer.setAlignment(javafx.geometry.Pos.CENTER);
+
+                for (ICard card : opponent.getInPlay()) {
+                    CardView cardView = new CardView(card);
+                    cardView.setCardWidth(55); // Taille normale pour bien voir l'effet actif
+
+                    // Petite bordure pour souligner que l'effet est actif
+                    cardView.setStyle("-fx-border-color: #ff8c00; -fx-border-width: 2; -fx-border-radius: 5;");
+                    inPlayContainer.getChildren().add(cardView);
+                }
+
                 Label statsLabel = new Label("Deck: " + opponent.getDraw().size() + " / Déf: "+ opponent.getDiscard().size());
                 statsLabel.setStyle("-fx-font-size: 13px; -fx-font-weight: bold; -fx-text-fill: #d4af37; -fx-font-family: 'Serif';");
 
-                opponentBox.getChildren().addAll(nomLabel, handCardsContainer, statsLabel);
+                opponentBox.getChildren().addAll(nomLabel, handCardsContainer,inPlayContainer ,statsLabel);
 
                 this.getChildren().add(opponentBox);
 
