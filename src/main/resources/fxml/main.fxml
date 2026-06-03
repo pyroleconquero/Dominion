@@ -8,6 +8,7 @@
 
 <?import javafx.scene.layout.FlowPane?>
 <?import fr.umontpellier.iut.dominionfx.views.OtherPlayersView?>
+<?import javafx.scene.layout.Pane?>
 <fx:root fx:id="gameView" type="javafx.scene.layout.VBox" id="gameView" stylesheets="@../css/style.css" spacing="15" xmlns="http://javafx.com/javafx/17" xmlns:fx="http://javafx.com/fxml/1">
 
 
@@ -17,6 +18,7 @@
 
         <VBox fx:id="vboxGauche" HBox.hgrow="ALWAYS" maxWidth="900" alignment="CENTER">
             <OtherPlayersView fx:id="otherPlayersView"/>
+            <Pane minHeight="5"/>
             <Label fx:id="instructions"/>
             <HBox fx:id="yesNoBox" alignment="CENTER" spacing="20">
                 <Button fx:id="yesButton" text="Oui" style="-fx-font-size: 14px; -fx-padding: 5 15;"/>

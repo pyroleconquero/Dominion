@@ -89,6 +89,17 @@ public class GameView extends VBox {
 
     public void createBindings() {
         instructions.textProperty().bind(game.instructionProperty());
+        instructions.setStyle("-fx-background-color: rgba(0, 0, 0, 0.75); " +
+                "-fx-text-fill: #ffd700; " +
+                "-fx-font-size: 20px; " +
+                "-fx-font-family: 'Serif'; " +
+                "-fx-font-style: italic; " +
+                "-fx-font-weight: bold; " +
+                "-fx-padding: 10 30; " +
+                "-fx-background-radius: 20; " +
+                "-fx-border-color: #b8860b; " +
+                "-fx-border-radius: 20; " +
+                "-fx-border-width: 2;");
         currentPlayerPane.bindCurrentPlayer();
         otherPlayersView.bindCurrentPlayer();
         skip.setOnMouseClicked(defaultSkipHandler);
