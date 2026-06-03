@@ -132,6 +132,7 @@ public class GameView extends VBox {
                 .orElse(null);
 
         if (pile != null) {
+            // JETON EMBARGO
             Label embargoToken = new Label();
             embargoToken.setStyle("-fx-background-color: #8b0000; -fx-text-fill: white; -fx-font-weight: bold; -fx-background-radius: 15; -fx-padding: 5 10; -fx-border-color: gold; -fx-border-radius: 15; -fx-border-width: 2;");
 
@@ -142,7 +143,17 @@ public class GameView extends VBox {
 
             embargoToken.setTranslateX(-40);
             embargoToken.setTranslateY(-70);
-            cardImage.getChildren().add(embargoToken);
+
+            // NB SUPPLY PILE
+            Label countLabel = new Label();
+            countLabel.setStyle("-fx-background-color: rgba(0, 0, 0, 0.8); -fx-text-fill: white; -fx-font-weight: bold; -fx-font-size: 10px; -fx-padding: 3 8; -fx-background-radius: 5; -fx-border-color: white; -fx-border-radius: 5; -fx-border-width: 1;");
+
+            countLabel.textProperty().bind(pile.sizeProperty().asString());
+
+            countLabel.setTranslateX(45);
+            countLabel.setTranslateY(85);
+
+            cardImage.getChildren().addAll(embargoToken, countLabel);
         }
 
         ScaleTransition zoomIn = new ScaleTransition(Duration.millis(150), cardImage);
