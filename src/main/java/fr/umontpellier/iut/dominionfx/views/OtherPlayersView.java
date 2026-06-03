@@ -8,6 +8,7 @@ import javafx.beans.property.ObjectProperty;
 import javafx.beans.value.ChangeListener;
 import javafx.collections.ListChangeListener;
 import javafx.fxml.FXML;
+import javafx.geometry.Pos;
 import javafx.scene.Node;
 import javafx.scene.image.ImageView;
 import javafx.scene.layout.FlowPane;
@@ -23,43 +24,45 @@ import javafx.util.Duration;
  * en cachant ceux que le joueur courant n'a pas à connaitre.
  * On y définit les bindings sur le joueur courant, ainsi que le listener à exécuter lorsque ce joueur change
  */
-public class OtherPlayersView extends VBox {
+public class OtherPlayersView extends HBox {
 
     private ObjectProperty<? extends IPlayer> currentPlayer;
 
 
     public OtherPlayersView(){
-        this.setSpacing(15);
-        this.setMaxWidth(400);
+        this.setSpacing(20);
+        this.setAlignment(Pos.CENTER);
     }
 
     private void miseAJourDeLaVue(IPlayer currentPlayer){
         this.getChildren().clear();
 
         if(currentPlayer==null) return;
+
         for(IPlayer opponent : DominionIHM.getGame().getPlayers()){
             if(opponent!=currentPlayer) {
-                VBox vbox = new VBox(5);
-                HBox box = new HBox();
+                VBox opponentBox = new VBox(5);
+                opponentBox.setAlignment(javafx.geometry.Pos.CENTER);
+                opponentBox.setStyle("-fx-background-color: rgba(0, 0, 0, 0.6); -fx-padding: 10; -fx-background-radius: 8; -fx-border-color: #5c4033; -fx-border-radius: 8; -fx-border-width: 2;");
+
                 Label nomLabel = new Label(opponent.getName());
-                box.setSpacing(10);
-                Label label = new Label("Deck : " + opponent.getDraw().size() + " / Défausse : "+ opponent.getDiscard().size());
+                nomLabel.setStyle("-fx-text-fill: white; -fx-font-size: 15px; -fx-font-weight: bold;");
 
-
-                HBox handCardsContainer = new HBox(5);
+                // chevauchées avec -35
+                HBox handCardsContainer = new HBox(-35);
+                handCardsContainer.setAlignment(javafx.geometry.Pos.CENTER);
 
                 for (ICard card : opponent.getHand()) {
                     Node cardNode = createCardNodeInOtherHand(card);
                     handCardsContainer.getChildren().add(cardNode);
                 }
 
-                label.setStyle("-fx-font-size: 16px; -fx-font-weight: bold; -fx-text-fill: #d4af37; -fx-font-family: 'Serif';");
-                nomLabel.setStyle("-fx-text-fill: white; -fx-font-size: 13px; -fx-min-width: -Infinity;");
-                box.setStyle("-fx-background-color: rgba(0, 0, 0, 0.6); -fx-padding: 10; -fx-background-radius: 8; -fx-border-color: #5c4033; -fx-border-radius: 8; -fx-border-width: 2;");
+                Label statsLabel = new Label("Deck: " + opponent.getDraw().size() + " / Déf: "+ opponent.getDiscard().size());
+                statsLabel.setStyle("-fx-font-size: 13px; -fx-font-weight: bold; -fx-text-fill: #d4af37; -fx-font-family: 'Serif';");
 
-                vbox.getChildren().addAll( handCardsContainer, label);
-                box.getChildren().addAll(nomLabel,vbox);
-                this.getChildren().add(box);
+                opponentBox.getChildren().addAll(nomLabel, handCardsContainer, statsLabel);
+
+                this.getChildren().add(opponentBox);
 
 
             }

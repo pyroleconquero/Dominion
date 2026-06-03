@@ -55,7 +55,14 @@ public class GameView extends VBox {
     private FlowPane supplyPile;
     @FXML
     private OtherPlayersView otherPlayersView;
-
+    @FXML
+    private HBox yesNoBox;
+    @FXML
+    private Button yesButton;
+    @FXML
+    private Button noButton;
+    @FXML
+    private HBox temporaryCardsBox;
 
 
 
@@ -102,6 +109,68 @@ public class GameView extends VBox {
         skip.setOnMouseExited(event -> {
             zoomIn.stop();
             zoomOut.playFromStart();
+        });
+
+        yesButton.setOnMouseClicked(event -> {
+            Player p = (Player) game.currentPlayerProperty().get();
+            p.answer("y");
+        });
+
+        noButton.setOnMouseClicked(event -> {
+            Player p = (Player) game.currentPlayerProperty().get();
+            p.answer("n");
+        });
+
+        // afficher ou non :
+        game.currentPlayerProperty().addListener((observable, oldPlayer, newPlayer) -> {
+            if (oldPlayer != null) {
+                yesNoBox.visibleProperty().unbind();
+                yesNoBox.managedProperty().unbind();
+            }
+            if (newPlayer != null) {
+                Player p = (Player) newPlayer;
+
+                yesNoBox.visibleProperty().bind(p.waitForYesOrNoProperty());
+                // Le managedProperty permet de retirer complètement l'espace de la boîte quand elle est cachée
+                yesNoBox.managedProperty().bind(p.waitForYesOrNoProperty());
+            }
+        });
+
+        // Initialisation pour le premier joueur
+        Player initialPlayer = (Player) game.currentPlayerProperty().get();
+        if (initialPlayer != null) {
+            yesNoBox.visibleProperty().bind(initialPlayer.waitForYesOrNoProperty());
+            yesNoBox.managedProperty().bind(initialPlayer.waitForYesOrNoProperty());
+        }
+
+        game.temporaryCardsProperty().addListener((ListChangeListener<? super ICard>) change -> {
+            while (change.next()) {
+                // Si des cartes sont ajoutées à la zone temporaire
+                if (change.wasAdded()) {
+                    for (ICard card : change.getAddedSubList()) {
+                        CardView cardView = new CardView(card);
+                        cardView.setCardWidth(110); // Un peu plus petit pour bien les différencier
+                        cardView.setUserData(card); // Pour la retrouver facilement plus tard
+                        cardView.setStyle("-fx-cursor: hand;");
+
+                        cardView.setOnMouseEntered(e -> { zoomOut.stop(); zoomIn.playFromStart(); });
+                        cardView.setOnMouseExited(e -> { zoomIn.stop(); zoomOut.playFromStart(); });
+
+                        // L'action cruciale : envoyer le choix à la mécanique !
+                        cardView.setOnMouseClicked(event -> {
+                            game.temporaryCardWasChosen(card.getName());
+                        });
+
+                        temporaryCardsBox.getChildren().add(cardView);
+                    }
+                }
+                // Si des cartes sont retirées (parce que tu as cliqué dessus)
+                if (change.wasRemoved()) {
+                    for (ICard card : change.getRemoved()) {
+                        temporaryCardsBox.getChildren().removeIf(node -> node.getUserData() == card);
+                    }
+                }
+            }
         });
 
         CreateSupplyPile();
