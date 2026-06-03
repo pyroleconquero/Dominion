@@ -24,10 +24,6 @@ import javafx.util.Duration;
  * On y définit les bindings sur le joueur courant, ainsi que le listener à exécuter lorsque ce joueur change
  */
 public class OtherPlayersView extends VBox {
-    @FXML
-    private VBox handOtherPlayer;
-    @FXML
-    private ObjectProperty<? extends IPlayer> otherPlayersView;
 
     private ObjectProperty<? extends IPlayer> currentPlayer;
 
