@@ -30,7 +30,7 @@ public class OtherPlayersView extends VBox {
 
     public OtherPlayersView(){
         this.setSpacing(15);
-        this.setMaxWidth(200);
+        this.setMaxWidth(400);
     }
 
     private void miseAJourDeLaVue(IPlayer currentPlayer){
@@ -52,6 +52,10 @@ public class OtherPlayersView extends VBox {
                     Node cardNode = createCardNodeInOtherHand(card);
                     handCardsContainer.getChildren().add(cardNode);
                 }
+
+                label.setStyle("-fx-font-size: 16px; -fx-font-weight: bold; -fx-text-fill: #d4af37; -fx-font-family: 'Serif';");
+                nomLabel.setStyle("-fx-text-fill: white; -fx-font-size: 13px; -fx-min-width: -Infinity;");
+                box.setStyle("-fx-background-color: rgba(0, 0, 0, 0.6); -fx-padding: 10; -fx-background-radius: 8; -fx-border-color: #5c4033; -fx-border-radius: 8; -fx-border-width: 2;");
 
                 vbox.getChildren().addAll( handCardsContainer, label);
                 box.getChildren().addAll(nomLabel,vbox);
