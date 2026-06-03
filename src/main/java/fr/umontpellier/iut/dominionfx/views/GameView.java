@@ -32,6 +32,7 @@ import javafx.util.Duration;
 import java.io.IOException;
 import java.util.ArrayList;
 import java.util.List;
+import java.util.Objects;
 
 /**
  * Cette classe correspond à la fenêtre principale de l'application.
@@ -197,6 +198,7 @@ public class GameView extends VBox {
             (mouseEvent -> game.skipWasChosen());
 
     public void CreateSupplyPile(){
+
         for (SupplyPile pile : game.getSupplyPiles()) {
             if (!pile.isEmpty()) {
                 Card cardOnTop = pile.getLast();
@@ -209,7 +211,16 @@ public class GameView extends VBox {
     public Node createNodeInSupplyPile(ICard card) {
 
         CardView cardImage = new CardView(card);
-        cardImage.setCardWidth(130);
+
+        if (Objects.equals(card.getName(), "Copper") || Objects.equals(card.getName(), "Silver") || Objects.equals(card.getName(), "Gold")
+                || Objects.equals(card.getName(), "Estate") || Objects.equals(card.getName(), "Province") || Objects.equals(card.getName(), "Curse")
+                || Objects.equals(card.getName(), "Duchy"))
+        {
+            cardImage.setCardWidth(90);
+
+        }
+        else
+            cardImage.setCardWidth(130);
 
         SupplyPile pile = game.getSupplyPiles().stream()
                 .filter(p -> p.getName().equals(card.getName()))
@@ -234,9 +245,18 @@ public class GameView extends VBox {
             countLabel.setStyle("-fx-background-color: rgba(0, 0, 0, 0.8); -fx-text-fill: white; -fx-font-weight: bold; -fx-font-size: 10px; -fx-padding: 3 8; -fx-background-radius: 5; -fx-border-color: white; -fx-border-radius: 5; -fx-border-width: 1;");
 
             countLabel.textProperty().bind(pile.sizeProperty().asString());
+            if (Objects.equals(card.getName(), "Copper") || Objects.equals(card.getName(), "Silver") || Objects.equals(card.getName(), "Gold")
+                    || Objects.equals(card.getName(), "Estate") || Objects.equals(card.getName(), "Province") || Objects.equals(card.getName(), "Curse")
+                    || Objects.equals(card.getName(), "Duchy"))
+            {
+                countLabel.setTranslateX(30);
+                countLabel.setTranslateY(60);
+            }
+            else {
+                countLabel.setTranslateX(45);
+                countLabel.setTranslateY(85);
+            }
 
-            countLabel.setTranslateX(45);
-            countLabel.setTranslateY(85);
 
             cardImage.getChildren().addAll(embargoToken, countLabel);
         }

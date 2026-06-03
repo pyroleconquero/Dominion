@@ -9,7 +9,7 @@ import fr.umontpellier.iut.dominionfx.mechanics.cards.VictoryCard;
  */
 public class Province extends VictoryCard {
     public Province() {
-        super("Province", 8);
+        super("Province", 1);
     }
 
     @Override
