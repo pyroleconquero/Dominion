@@ -88,6 +88,12 @@ public class GameView extends VBox {
     }
 
     public void createBindings() {
+        game.gameOverProperty().addListener((observable, gameWasInProgress, gameIsFinished) -> {
+            if (gameIsFinished) {
+                afficherEcranFin();
+            }
+        });
+
         instructions.textProperty().bind(game.instructionProperty());
         instructions.setStyle("-fx-background-color: rgba(0, 0, 0, 0.75); " +
                 "-fx-text-fill: #ffd700; " +
@@ -183,6 +189,7 @@ public class GameView extends VBox {
         });
 
         CreateSupplyPile();
+
     }
 
 
@@ -261,6 +268,55 @@ public class GameView extends VBox {
         cardImage.setStyle("-fx-cursor: hand;");
 
         return cardImage;
+    }
+
+    private void afficherEcranFin() {
+
+        this.getChildren().clear();
+        this.setStyle("-fx-background-color: #1a1a1a; -fx-alignment: CENTER; -fx-spacing: 30; -fx-padding: 50;");
+
+
+        Label titreFin = new Label("La partie est terminée !");
+        titreFin.setStyle("-fx-font-size: 36px; -fx-font-family: 'Serif'; -fx-text-fill: #ffd700; -fx-font-weight: bold; -fx-effect: dropshadow(gaussian, black, 10, 0.8, 1, 1);");
+
+
+        IPlayer gagnant = null;
+        int maxPoints = Integer.MIN_VALUE;
+
+        VBox classementBox = new VBox(15);
+        classementBox.setStyle("-fx-alignment: CENTER; -fx-background-color: rgba(255, 255, 255, 0.05); -fx-padding: 30; -fx-background-radius: 15; -fx-border-color: #b8860b; -fx-border-width: 2; -fx-border-radius: 15;");
+
+        Label sousTitre = new Label("Classement final :");
+        sousTitre.setStyle("-fx-font-size: 20px; -fx-text-fill: #e0e0e0; -fx-font-style: italic; -fx-margin-bottom: 10;");
+        classementBox.getChildren().add(sousTitre);
+
+        for (IPlayer player : game.getPlayers()) {
+            int score = player.getVictoryPoints();
+
+            Label ligneJoueur = new Label(player.getName() + " : " + score + " points");
+            ligneJoueur.setStyle("-fx-font-size: 18px; -fx-text-fill: #ffffff;");
+            classementBox.getChildren().add(ligneJoueur);
+
+            if (score > maxPoints) {
+                maxPoints = score;
+                gagnant = player;
+            }
+        }
+
+
+        Label annonceGagnant = new Label();
+        if (gagnant != null) {
+            annonceGagnant.setText("🏆 Victoire de " + gagnant.getName() + " (" + maxPoints + " points) 🏆");
+            annonceGagnant.setStyle("-fx-font-size: 26px; -fx-font-family: 'Serif'; -fx-text-fill: #ffd700; -fx-font-weight: bold;");
+        }
+
+
+        Button boutonQuitter = new Button("Quitter le jeu");
+        boutonQuitter.setStyle("-fx-background-color: #8b0000; -fx-text-fill: white; -fx-font-size: 16px; -fx-font-weight: bold; -fx-padding: 10 20; -fx-background-radius: 8; -fx-cursor: hand;");
+        boutonQuitter.setOnAction(e -> javafx.application.Platform.exit());
+
+
+        this.getChildren().addAll(titreFin, annonceGagnant, classementBox, boutonQuitter);
     }
 
     @FXML
