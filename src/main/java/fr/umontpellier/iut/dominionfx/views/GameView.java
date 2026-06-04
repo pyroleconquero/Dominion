@@ -136,7 +136,7 @@ public class GameView extends VBox {
 
         noButton.setOnMouseClicked(event -> {
             Player p = (Player) game.currentPlayerProperty().get();
-            p.answer("n");
+            p.answer("No");
         });
 
         game.currentPlayerProperty().addListener((observable, oldPlayer, newPlayer) -> {
