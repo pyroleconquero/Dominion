@@ -77,7 +77,7 @@ public class DominionIHM extends Application {
         // String[] kingdomCards = new String[]{};
 
         // Option 2. Liste explicite de cartes royaume à utiliser (le nombre de cartes peut être quelconque)
-     String[] kingdomCards = new String[]{"Embargo", "Tactician", "Native Village", "Navigator", "Lookout", "Lighthouse", "Pirate", "Pearl Diver", "Pirate Ship", "Ghost Ship"};
+     String[] kingdomCards = new String[]{"Embargo", "Island", "Native Village", "Navigator", "Lookout", "Lighthouse", "Pirate", "Pearl Diver", "Pirate Ship", "Ghost Ship"};
 
         // Option 3. Choix aléatoire de 10 cartes parmi la liste complète allKingdomCards définie précédemment
           //String[] kingdomCards = getRandomKingdomCards();

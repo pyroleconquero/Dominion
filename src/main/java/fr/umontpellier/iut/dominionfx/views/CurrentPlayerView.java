@@ -82,6 +82,7 @@ public class CurrentPlayerView extends VBox {
                 }
             }
         }
+        updateHandSpacing();
     };
 
     private final ListChangeListener<? super ICard> inPlayListener = change -> {
@@ -172,6 +173,23 @@ public class CurrentPlayerView extends VBox {
 
     private void refreshPlay(){
         inPlayPane.getChildren().clear();
+        if (currentPlayer == null) return;
+        for (ICard c : this.currentPlayer().getInPlay()) {
+            inPlayPane.getChildren().add(createNodeInPlay(c));
+        }
+    }
+
+    private void updateHandSpacing() {
+        if (currentPlayer() != null) {
+            int nbCards = currentPlayer().getHand().size();
+            if (nbCards > 8) {
+                handPane.setSpacing(-60);
+            } else if (nbCards > 5) {
+                handPane.setSpacing(-35);
+            } else {
+                handPane.setSpacing(5);
+            }
+        }
     }
 
     private void refreshHand() {
@@ -180,6 +198,7 @@ public class CurrentPlayerView extends VBox {
         for (ICard c : this.currentPlayer().getHand()) {
             handPane.getChildren().add(createCardNodeInHand(c));
         }
+        updateHandSpacing();
     }
     @FXML
     private void initialize() {
